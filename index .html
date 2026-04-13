@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kouadio Kouassi Hipolite — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --fond: #f5f4f0;
+      --blanc: #ffffff;
+      --carte: #ffffff;
+      --bordure: #e8e4dc;
+      --encre: #1a1a2e;
+      --attenue: #6b6880;
+      --estompe: #b0adc0;
+      --vert: #1a7a4a;
+      --vert-clair: #e8f5ed;
+      --vert-moyen: #4daf77;
+      --or: #c8860a;
+      --or-clair: #fdf3e1;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--fond);
+      color: var(--encre);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 4rem;
+      background: rgba(245,244,240,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--vert); letter-spacing: .04em;
+    }
+    .nav-liens { display:flex; gap:2rem; list-style:none; }
+    .nav-liens a {
+      color: var(--attenue); text-decoration:none;
+      font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+      transition: color .2s;
+    }
+    .nav-liens a:hover { color: var(--vert); }
+
+    /* ACCUEIL */
+    #accueil {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .accueil-texte { animation: apparition .7s ease both; }
+    .badge-disponible {
+      display: inline-flex; align-items:center; gap:.5rem;
+      font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+      color: var(--vert); background: var(--vert-clair);
+      border: 1px solid #b6e0c8;
+      padding:.35rem 1rem; border-radius:99px;
+      margin-bottom: 1.8rem;
+    }
+    .badge-disponible::before { content:'●'; font-size:.55rem; animation: pulsation 2s infinite; }
+    @keyframes pulsation { 0%,100%{opacity:.4} 50%{opacity:1} }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      color: var(--encre);
+      margin-bottom: 1rem;
+    }
+    h1 span { color: var(--vert); }
+    .accueil-sous-titre {
+      font-family: 'Lora', serif;
+      font-style:italic; font-size:1.15rem;
+      color: var(--attenue); margin-bottom:2rem;
+    }
+    .accueil-boutons { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-principal {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background: var(--vert); color:#fff;
+      font-size:.85rem; font-weight:500; letter-spacing:.04em;
+      padding:.7rem 1.8rem; border-radius:8px;
+      text-decoration:none; border:none; cursor:pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-principal:hover { background: #145e39; transform:translateY(-2px); }
+    .btn-contour {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background: transparent; color: var(--encre);
+      font-size:.85rem; font-weight:500; letter-spacing:.04em;
+      padding:.7rem 1.8rem; border-radius:8px;
+      text-decoration:none; border: 1.5px solid var(--bordure);
+      cursor:pointer; transition: border-color .2s, transform .15s;
+    }
+    .btn-contour:hover { border-color: var(--vert); color:var(--vert); transform:translateY(-2px); }
+
+    /* PHOTO */
+    .accueil-photo { display:flex; justify-content:center; align-items:center; animation: apparition .7s ease .2s both; }
+    .cadre-photo { position:relative; width:340px; height:400px; }
+    .cadre-photo::before {
+      content:''; position:absolute; inset:-16px; border-radius:24px;
+      background: var(--vert-clair); border: 2px solid #b6e0c8; z-index:0;
+    }
+    .cadre-photo::after {
+      content:''; position:absolute; bottom:-10px; right:-10px;
+      width:100%; height:100%; border-radius:20px;
+      background: var(--or-clair); border: 2px solid #f0d48a; z-index:0;
+    }
+    .cadre-photo img {
+      position:relative; z-index:1; width:100%; height:100%;
+      object-fit:cover; object-position: top center;
+      border-radius:16px; border: 3px solid var(--blanc);
+      box-shadow: 0 20px 60px rgba(0,0,0,.12);
+    }
+    .chiffres-cles {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:.8rem; margin-top:2rem;
+    }
+    .chiffre-chip {
+      background:var(--blanc); border:1px solid var(--bordure);
+      border-radius:10px; padding:.8rem 1rem; text-align:center;
+    }
+    .chiffre-nombre {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:1.4rem; color:var(--vert); display:block;
+    }
+    .chiffre-label { font-size:.72rem; color:var(--attenue); letter-spacing:.06em; }
+
+    /* MISE EN PAGE SECTIONS */
+    .contenu-section { max-width:1100px; margin:0 auto; padding:5rem 2rem; }
+    .etiquette-section {
+      font-size:.7rem; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--vert); margin-bottom:.6rem;
+    }
+    .titre-section {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:clamp(1.6rem,3.5vw,2.5rem);
+      color:var(--encre); margin-bottom:2.5rem; line-height:1.15;
+    }
+    .separateur { height:1px; background:var(--bordure); margin:0; }
+
+    /* PROFIL */
+    #profil { background:var(--blanc); }
+    .grille-profil { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .texte-profil p { color:var(--attenue); margin-bottom:1rem; font-size:.95rem; }
+    .infos-perso { display:grid; gap:.6rem; }
+    .ligne-info {
+      display:flex; gap:1rem;
+      padding:.65rem 0; border-bottom:1px solid var(--bordure);
+    }
+    .label-info {
+      font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--estompe); min-width:110px;
+    }
+    .valeur-info { font-size:.88rem; color:var(--encre); }
+
+    /* COMPETENCES */
+    #competences { background:var(--fond); }
+    .grille-competences { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem; }
+    .carte-competence {
+      background:var(--blanc); border:1px solid var(--bordure);
+      border-radius:14px; padding:1.6rem;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .carte-competence:hover {
+      border-color:#b6e0c8;
+      box-shadow:0 8px 32px rgba(26,122,74,.08);
+      transform:translateY(-4px);
+    }
+    .icone-competence {
+      width:40px; height:40px; border-radius:10px;
+      background:var(--vert-clair); display:flex; align-items:center;
+      justify-content:center; margin-bottom:1rem; font-size:1.2rem;
+    }
+    .titre-carte-competence {
+      font-family:'Syne',sans-serif; font-weight:600;
+      font-size:.9rem; color:var(--encre); margin-bottom:.9rem;
+    }
+    .etiquettes { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .etiquette {
+      font-size:.7rem; letter-spacing:.04em;
+      padding:.22rem .65rem; border-radius:5px;
+      background:var(--fond); border:1px solid var(--bordure); color:var(--attenue);
+    }
+
+    /* PROJETS */
+    #projets { background:var(--blanc); }
+    .grille-projets { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.4rem; }
+    .carte-projet {
+      background:var(--fond); border:1px solid var(--bordure);
+      border-radius:14px; padding:1.6rem;
+      display:flex; flex-direction:column; gap:.8rem;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      text-decoration:none;
+    }
+    .carte-projet:hover {
+      border-color:#b6e0c8; transform:translateY(-4px);
+      box-shadow:0 8px 32px rgba(26,122,74,.08);
+    }
+    .en-tete-projet { display:flex; justify-content:space-between; align-items:flex-start; }
+    .nom-projet {
+      font-family:'Syne',sans-serif; font-weight:700;
+      font-size:.95rem; color:var(--encre);
+    }
+    .icone-lien { color:var(--estompe); transition:color .2s; }
+    .carte-projet:hover .icone-lien { color:var(--vert); }
+    .desc-projet { font-size:.83rem; color:var(--attenue); line-height:1.6; flex:1; }
+    .pied-projet { display:flex; align-items:center; gap:.6rem; margin-top:.4rem; }
+    .langage-pastille {
+      display:inline-flex; align-items:center; gap:.4rem;
+      font-size:.7rem; color:var(--attenue);
+    }
+    .point-langage {
+      width:10px; height:10px; border-radius:50%;
+    }
+    .etoiles-projet {
+      display:flex; align-items:center; gap:.3rem;
+      font-size:.72rem; color:var(--attenue); margin-left:auto;
+    }
+
+    /* EXPERIENCE */
+    #experience { background:var(--fond); }
+    .chronologie { position:relative; padding-left:2rem; }
+    .chronologie::before {
+      content:''; position:absolute; left:0; top:8px; bottom:0; width:2px;
+      background:linear-gradient(to bottom,var(--vert),var(--or),transparent);
+    }
+    .element-chrono { padding-bottom:2.5rem; position:relative; }
+    .element-chrono::before {
+      content:''; position:absolute; left:-2.4rem; top:6px;
+      width:10px; height:10px; border-radius:50%;
+      background:var(--vert); border:2px solid var(--fond);
+      box-shadow:0 0 0 2px var(--vert);
+    }
+    .periode-chrono {
+      font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+      color:var(--vert); margin-bottom:.3rem;
+    }
+    .role-chrono {
+      font-family:'Syne',sans-serif; font-weight:600;
+      font-size:1rem; color:var(--encre); margin-bottom:.2rem;
+    }
+    .org-chrono { color:var(--attenue); font-size:.85rem; font-style:italic; }
+
+    /* FORMATION */
+    #formation { background:var(--blanc); }
+    .grille-formation { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1rem; }
+    .carte-formation {
+      background:var(--fond); border:1px solid var(--bordure);
+      border-radius:12px; padding:1.4rem;
+      transition:border-color .2s, transform .2s;
+    }
+    .carte-formation:hover { border-color:#b6e0c8; transform:translateY(-3px); }
+    .annee-formation {
+      font-size:.68rem; color:var(--or); letter-spacing:.1em;
+      text-transform:uppercase; margin-bottom:.4rem;
+    }
+    .diplome { font-family:'Syne',sans-serif; font-weight:600; color:var(--encre); font-size:.92rem; margin-bottom:.3rem; }
+    .etablissement { color:var(--attenue); font-size:.8rem; }
+
+    /* LANGUES */
+    .bloc-langues { margin-top:3.5rem; }
+    .titre-langues {
+      font-family:'Syne',sans-serif; font-weight:600;
+      font-size:1rem; color:var(--encre); margin-bottom:1.5rem;
+    }
+    .liste-langues { display:flex; flex-direction:column; gap:.9rem; }
+    .ligne-langue { display:grid; grid-template-columns:90px 1fr 100px; align-items:center; gap:1rem; }
+    .nom-langue { font-size:.85rem; color:var(--encre); font-weight:500; }
+    .barre-fond { height:6px; background:var(--bordure); border-radius:99px; overflow:hidden; }
+    .barre-remplissage { height:100%; border-radius:99px; background:var(--vert); }
+    .niveau-langue { font-size:.72rem; color:var(--attenue); text-align:right; }
+
+    /* LOISIRS */
+    #loisirs { background:var(--fond); }
+    .pastilles-loisirs { display:flex; flex-wrap:wrap; gap:.9rem; }
+    .pastille-loisir {
+      display:flex; align-items:center; gap:.55rem;
+      padding:.6rem 1.3rem; border-radius:99px;
+      background:var(--blanc); border:1px solid var(--bordure);
+      font-size:.85rem; color:var(--encre);
+      transition:background .2s, border-color .2s;
+    }
+    .pastille-loisir:hover { background:var(--vert-clair); border-color:#b6e0c8; }
+
+    /* CONTACT */
+    #contact { background:var(--blanc); }
+    .carte-contact {
+      background:var(--vert); border-radius:24px;
+      padding:4rem; text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .carte-contact::before {
+      content:''; position:absolute;
+      width:400px; height:400px;
+      background:rgba(255,255,255,.06); border-radius:50%;
+      top:-150px; right:-100px;
+    }
+    .carte-contact h2 {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size:2.2rem; color:#fff; margin-bottom:.8rem;
+    }
+    .carte-contact p { color:rgba(255,255,255,.75); margin-bottom:2rem; }
+    .boutons-contact { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-blanc {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:#fff; color:var(--vert);
+      font-size:.88rem; font-weight:600;
+      padding:.75rem 2rem; border-radius:9px;
+      text-decoration:none; transition:transform .15s;
+    }
+    .btn-blanc:hover { transform:translateY(-2px); }
+    .btn-blanc-contour {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:transparent; color:#fff;
+      font-size:.88rem; font-weight:500;
+      padding:.75rem 2rem; border-radius:9px;
+      text-decoration:none; border:1.5px solid rgba(255,255,255,.5);
+      transition:border-color .2s, transform .15s;
+    }
+    .btn-blanc-contour:hover { border-color:#fff; transform:translateY(-2px); }
+
+    /* PIED DE PAGE */
+    footer {
+      text-align:center; padding:2.5rem 2rem;
+      border-top:1px solid var(--bordure);
+      color:var(--estompe); font-size:.78rem; letter-spacing:.05em;
+    }
+    footer a { color:var(--vert); text-decoration:none; }
+
+    /* ANIMATIONS */
+    @keyframes apparition {
+      from{opacity:0;transform:translateY(24px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .reveler {
+      opacity:0; transform:translateY(28px);
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .reveler.visible { opacity:1; transform:translateY(0); }
+
+    @media(max-width:900px) {
+      #accueil { grid-template-columns:1fr; text-align:center; padding:7rem 2rem 3rem; }
+      .accueil-boutons { justify-content:center; }
+      .cadre-photo { width:260px; height:310px; margin:0 auto; }
+      .grille-profil { grid-template-columns:1fr; gap:2rem; }
+      nav { padding:1rem 1.5rem; }
+      .nav-liens { gap:1rem; }
+      .nav-liens a { font-size:.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KKH.</div>
+  <ul class="nav-liens">
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ACCUEIL -->
+<section id="accueil">
+  <div class="accueil-texte">
+    <div class="badge-disponible">Disponible · Abidjan, Côte d'Ivoire</div>
+    <h1>Kouadio<br/>Kouassi<br/><span>Hipolite</span></h1>
+    <p class="accueil-sous-titre">Science des Données · Développement Logiciel · Intelligence Artificielle</p>
+    <div class="accueil-boutons">
+      <a class="btn-principal" href="mailto:ichmochtegrosse@gmail.com">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Me contacter
+      </a>
+      <a class="btn-contour" href="https://github.com/ichmochtegrosse-cell/" target="_blank">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.21c0 4.49 2.87 8.3 6.84 9.65.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.17-1.11-1.48-1.11-1.48-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0 1 12 6.84a9.4 9.4 0 0 1 2.5.34c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.21C22 6.58 17.52 2 12 2z"/></svg>
+        Mon GitHub
+      </a>
+    </div>
+    <div class="chiffres-cles">
+      <div class="chiffre-chip"><span class="chiffre-nombre">M2</span><span class="chiffre-label">BDGL en cours</span></div>
+      <div class="chiffre-chip"><span class="chiffre-nombre">11</span><span class="chiffre-label">Dépôts GitHub</span></div>
+      <div class="chiffre-chip"><span class="chiffre-nombre">4+</span><span class="chiffre-label">Expériences</span></div>
+      <div class="chiffre-chip"><span class="chiffre-nombre">3</span><span class="chiffre-label">Langues parlées</span></div>
+    </div>
+  </div>
+  <div class="accueil-photo">
+    <div class="cadre-photo">
+      <img src="data:image/jpeg;base64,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fcAABnWGW86AamdZY2GgUBKQAFAASkJQCSxIS4oAIsssQk0szNRO4x6AAAGNZuNWWaBWN4Y2GgVLEWUBQAAAARES5ubkLlYKSBKUAEo6DPYAAEzKuNCbBWaSy5M9M6JFShQUAEAILAQuZmy4WVALLlRUBQAOgz2AAESWaQFAAZ0AM2GdJWhCoKgsAhmwEubELiWK0JSiBAWwCo2J2AAS5RqUBQAABEgZqVSEqVQBAi5oJLEiy5gsol1CUKAFAl2J1AAY3hnYUFAAASxCxJc25gSpVqJQqLEqARLnWbJLLm2UomgARYWiXYnUACZ3hjYaBQAAGdRBTnWdctJZQKhaACBEsS5ssyTWbc7lssmllSWC2FqWXYnUACQZ0FABQARmxNIWY6YvOUsoliyyoKiFgssAsxNZ1Gs6iiUAlKFqDoM9gATIZ0GgAUElCQZoaQuYGQILEEtFgQFAmC5myywzpSpSShQX/8QAAv/aAAwDAQACAAMAAAAhxxxxxxxxxxxxxxxxxxxxxxxxxxx//wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDwgggggggggnA+pjggggggggggggsssssssstvtssFkMMssssssssssjDDDDDDDIq0Txl5jiDDDDDDDDDDMcccccccGyGvePBdb1MccccccccQQQQQQRVphabei0tifSQQQQQQQQffffffayHd0F2xI2Yz3/fffffffQgggggrbPL6UXXpcINIgggggggggwwwwwznsanGouTcen5QwwwwwwwwAAAAAF0496ox7ccoehAAAAAAAADjjjjjmezpGjpPr/oRhzjjjjjjjssssssq3w2P3bQP978vssssssssggggghCuuuEqrlb8+xXYgggggggvvvvvucGhoXasvl9eBJ/vvvvvvvgQQQQQdRgA5uolpLI5oQQQQQQQQffffffdt8mfZd+dUdV/PfffffffQAAAAAEcebgP8Cz8PbOQAAAAAAAPPPPPPKwx3S9Dal+1ltvPPPPPPPDjjjjjjhR+NlTeTAdSjjjjjjjjjsssssssss9qYpLBN2W8ssssssssv/8A/wD/AP8A/wDl0AQZKjil1/8A/wD/AP8A/wD/APBBBBBBBBQhOe+BIrUjMBBBBBBBBwwwwwwx1iHN1Vkx/ThT4wwwwwwwMMNEG+RdAz1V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" alt="Kouadio Kouassi Hipolite"/>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">01 — À propos</p>
+    <h2 class="titre-section reveler">Mon profil</h2>
+    <div class="grille-profil">
+      <div class="texte-profil reveler">
+        <p>Étudiant en <strong>Master 2 BDGL</strong> à l'Université Félix Houphouët-Boigny de Cocody Abidjan, je combine une solide formation académique en mathématiques-informatique avec des expériences pratiques variées.</p>
+        <p>Passionné par la <strong>Science des Données</strong>, le <strong>développement logiciel</strong> et l'<strong>Intelligence Artificielle</strong>, j'aborde chaque projet avec rigueur et créativité.</p>
+        <p>Personne disciplinée, honnête et rigoureuse, dotée d'un fort esprit d'équipe. Capable de travailler sous pression avec un sens aigu des responsabilités.</p>
+      </div>
+      <div class="infos-perso reveler">
+        <div class="ligne-info"><span class="label-info">Naissance</span><span class="valeur-info">5 juillet 2002, Yamoussoukro</span></div>
+        <div class="ligne-info"><span class="label-info">Situation</span><span class="valeur-info">Célibataire, sans enfants</span></div>
+        <div class="ligne-info"><span class="label-info">Domicile</span><span class="valeur-info">Abobo / ONUCI Anonkoua</span></div>
+        <div class="ligne-info"><span class="label-info">Téléphone</span><span class="valeur-info">07 58 81 55 11 / 05 66 09 36 22</span></div>
+        <div class="ligne-info"><span class="label-info">Courriel</span><span class="valeur-info">ichmochtegrosse@gmail.com</span></div>
+        <div class="ligne-info"><span class="label-info">GitHub</span><span class="valeur-info"><a href="https://github.com/ichmochtegrosse-cell/" target="_blank" style="color:var(--vert);text-decoration:none">ichmochtegrosse-cell</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">02 — Outils &amp; Technologies</p>
+    <h2 class="titre-section reveler">Compétences techniques</h2>
+    <div class="grille-competences">
+      <div class="carte-competence reveler">
+        <div class="icone-competence">🧠</div>
+        <div class="titre-carte-competence">IA &amp; Science des Données</div>
+        <div class="etiquettes">
+          <span class="etiquette">Apprentissage automatique</span><span class="etiquette">Apprentissage profond</span>
+          <span class="etiquette">Science des données</span><span class="etiquette">Python</span>
+          <span class="etiquette">R &amp; RStudio</span><span class="etiquette">Stata</span><span class="etiquette">Anaconda</span>
+        </div>
+      </div>
+      <div class="carte-competence reveler">
+        <div class="icone-competence">💻</div>
+        <div class="titre-carte-competence">Développement Web</div>
+        <div class="etiquettes">
+          <span class="etiquette">Python</span><span class="etiquette">Java</span>
+          <span class="etiquette">JavaScript</span><span class="etiquette">PHP</span>
+          <span class="etiquette">Django</span><span class="etiquette">Bootstrap</span><span class="etiquette">VSCode</span>
+        </div>
+      </div>
+      <div class="carte-competence reveler">
+        <div class="icone-competence">🗄️</div>
+        <div class="titre-carte-competence">Bases de données &amp; DevOps</div>
+        <div class="etiquettes">
+          <span class="etiquette">PostgreSQL</span><span class="etiquette">MySQL</span>
+          <span class="etiquette">Oracle</span><span class="etiquette">SQL Developer</span>
+          <span class="etiquette">Docker</span><span class="etiquette">Docker Compose</span>
+        </div>
+      </div>
+      <div class="carte-competence reveler">
+        <div class="icone-competence">🎨</div>
+        <div class="titre-carte-competence">Conception &amp; Infographie</div>
+        <div class="etiquettes">
+          <span class="etiquette">Photoshop</span><span class="etiquette">Illustrator</span>
+          <span class="etiquette">Canva</span><span class="etiquette">Premiere Pro</span>
+          <span class="etiquette">Filmora</span><span class="etiquette">CapCut</span>
+        </div>
+      </div>
+      <div class="carte-competence reveler">
+        <div class="icone-competence">🤖</div>
+        <div class="titre-carte-competence">Outils d'IA</div>
+        <div class="etiquettes">
+          <span class="etiquette">Claude AI</span><span class="etiquette">Gemini</span>
+          <span class="etiquette">ChatGPT</span><span class="etiquette">DeepSeek</span>
+        </div>
+      </div>
+      <div class="carte-competence reveler">
+        <div class="icone-competence">📊</div>
+        <div class="titre-carte-competence">Suite Microsoft Office</div>
+        <div class="etiquettes">
+          <span class="etiquette">Excel</span><span class="etiquette">Word</span><span class="etiquette">PowerPoint</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">03 — Réalisations</p>
+    <h2 class="titre-section reveler">Mes projets GitHub</h2>
+    <div class="grille-projets">
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/systeme-expert-sante" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">🏥 Système Expert Santé</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">Système expert de santé avec 60 maladies et remèdes naturels — Interface interactive Jupyter</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#3572A5"></span>Python</span>
+          <span class="etoiles-projet">⭐ 1</span>
+        </div>
+      </a>
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/traffic-sma-abidjan" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">🚦 Simulation Trafic Abidjan</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">Simulation de trafic multi-agents pour la ville d'Abidjan</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#e34c26"></span>HTML</span>
+          <span class="etoiles-projet">⭐ 1</span>
+        </div>
+      </a>
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/age_detection_project" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">👤 Détection d'Âge par IA</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">Détection automatique de la tranche d'âge (enfant, adolescent, adulte, senior) à partir d'une photo</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#e34c26"></span>HTML</span>
+          <span class="etoiles-projet">⭐ 1</span>
+        </div>
+      </a>
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/-afrolingua-ivoire" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">🌍 AfroLingua Ivoire</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">Plateforme d'apprentissage de 20 langues ivoiriennes — Dioula, Baoulé, Bété, Agni, Sénoufo…</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#89e051"></span>—</span>
+        </div>
+      </a>
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/hospital_api" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">🏨 API Système Hospitalier</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">API REST sécurisée pour la gestion hospitalière — Django + JWT + PostgreSQL</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#3572A5"></span>Python</span>
+        </div>
+      </a>
+
+      <a class="carte-projet reveler" href="https://github.com/ichmochtegrosse-cell/medisync" target="_blank">
+        <div class="en-tete-projet">
+          <div class="nom-projet">🤝 MediSync</div>
+          <svg class="icone-lien" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="desc-projet">Système multi-agents pour la recherche et la prise en charge de patients</div>
+        <div class="pied-projet">
+          <span class="langage-pastille"><span class="point-langage" style="background:#3572A5"></span>Python</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">04 — Parcours professionnel</p>
+    <h2 class="titre-section reveler">Expériences</h2>
+    <div class="chronologie">
+      <div class="element-chrono reveler">
+        <div class="periode-chrono">2025 / 2026</div>
+        <div class="role-chrono">Enseignant en Mathématiques &amp; Informatique</div>
+        <div class="org-chrono">Collège Privé Noudjouma</div>
+      </div>
+      <div class="element-chrono reveler">
+        <div class="periode-chrono">2024 / 2025</div>
+        <div class="role-chrono">Enseignant en Mathématiques &amp; Physique-Chimie</div>
+        <div class="org-chrono">Collège Privé Noudjouma</div>
+      </div>
+      <div class="element-chrono reveler">
+        <div class="periode-chrono">2023 / 2024</div>
+        <div class="role-chrono">Infographe</div>
+        <div class="org-chrono">O'Vive Service — Treichville, Abidjan</div>
+      </div>
+      <div class="element-chrono reveler">
+        <div class="periode-chrono">Juin — Septembre 2023</div>
+        <div class="role-chrono">Stagiaire en Informatique</div>
+        <div class="org-chrono">El Elyon — Koumassi, Abidjan</div>
+      </div>
+      <div class="element-chrono reveler">
+        <div class="periode-chrono">2022 (1 mois)</div>
+        <div class="role-chrono">Enquêteur</div>
+        <div class="org-chrono">Marketing Choice My — 2ème Riviera Jardin</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">05 — Études</p>
+    <h2 class="titre-section reveler">Parcours académique</h2>
+    <div class="grille-formation">
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2025 / 2026</div>
+        <div class="diplome">Master 2 BDGL</div>
+        <div class="etablissement">Université Félix Houphouët-Boigny de Cocody — UFR Maths-Info</div>
+      </div>
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2024 / 2025</div>
+        <div class="diplome">Master 1 BDGL</div>
+        <div class="etablissement">Université Félix Houphouët-Boigny de Cocody — UFR Maths-Info</div>
+      </div>
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2022 / 2023</div>
+        <div class="diplome">Licence en IGL</div>
+        <div class="etablissement">Université de Technologie d'Abidjan</div>
+      </div>
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2021 / 2022</div>
+        <div class="diplome">Licence 2 — IGL</div>
+        <div class="etablissement">Université de Technologie d'Abidjan</div>
+      </div>
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2020 / 2021</div>
+        <div class="diplome">Licence 1 — IGL</div>
+        <div class="etablissement">Université de Technologie d'Abidjan</div>
+      </div>
+      <div class="carte-formation reveler">
+        <div class="annee-formation">2019 / 2020</div>
+        <div class="diplome">Baccalauréat Série D</div>
+        <div class="etablissement">Lycée Scientifique de Yamoussoukro</div>
+      </div>
+    </div>
+
+    <div class="bloc-langues reveler">
+      <div class="titre-langues">Langues parlées</div>
+      <div class="liste-langues">
+        <div class="ligne-langue">
+          <span class="nom-langue">Français</span>
+          <div class="barre-fond"><div class="barre-remplissage" style="width:100%"></div></div>
+          <span class="niveau-langue">Courant</span>
+        </div>
+        <div class="ligne-langue">
+          <span class="nom-langue">Anglais</span>
+          <div class="barre-fond"><div class="barre-remplissage" style="width:55%;background:var(--or)"></div></div>
+          <span class="niveau-langue">Intermédiaire</span>
+        </div>
+        <div class="ligne-langue">
+          <span class="nom-langue">Allemand</span>
+          <div class="barre-fond"><div class="barre-remplissage" style="width:20%;background:var(--estompe)"></div></div>
+          <span class="niveau-langue">Notions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<!-- LOISIRS -->
+<section id="loisirs">
+  <div class="contenu-section">
+    <p class="etiquette-section reveler">06 — Vie personnelle</p>
+    <h2 class="titre-section reveler">Centres d'intérêt</h2>
+    <div class="pastilles-loisirs reveler">
+      <div class="pastille-loisir">📚 Lecture</div>
+      <div class="pastille-loisir">🌍 Culture Générale</div>
+      <div class="pastille-loisir">🧪 Test Logiciel</div>
+      <div class="pastille-loisir">⚽ Sport</div>
+      <div class="pastille-loisir">✈️ Voyages</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contenu-section">
+    <div class="carte-contact reveler">
+      <h2>Travaillons ensemble</h2>
+      <p>Ouvert aux opportunités de stage, collaboration ou emploi<br/>en Science des Données, IA et développement logiciel.</p>
+      <div class="boutons-contact">
+        <a class="btn-blanc" href="mailto:ichmochtegrosse@gmail.com">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Envoyer un message
+        </a>
+        <a class="btn-blanc-contour" href="https://github.com/ichmochtegrosse-cell/" target="_blank">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.21c0 4.49 2.87 8.3 6.84 9.65.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.17-1.11-1.48-1.11-1.48-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0 1 12 6.84a9.4 9.4 0 0 1 2.5.34c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.21C22 6.58 17.52 2 12 2z"/></svg>
+          Voir mon GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Conçu par <a href="#">Kouadio Kouassi Hipolite</a> · Abidjan, Côte d'Ivoire · 2026</p>
+</footer>
+
+<script>
+  const elements = document.querySelectorAll('.reveler');
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('visible'); observateur.unobserve(e.target); }
+    });
+  }, {threshold:.1});
+  elements.forEach(el => observateur.observe(el));
+</script>
+</body>
+</html>
